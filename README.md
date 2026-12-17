@@ -7,7 +7,7 @@ Get full Alibaba product pages as JSON from Python: the quantity price ladder, M
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -25,7 +25,7 @@ run = client.actor("rel8ble/alibaba-product-details-scraper").call(run_input={
     "includeAds": False,
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     tiers = ", ".join(f"{t['minQuantity']}+: ${t['price']}" for t in p["priceTiers"])
     print(p["title"][:50], "| MOQ", p["moq"], "|", tiers or p["priceText"], "|", p["supplierName"])
 ```

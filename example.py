@@ -42,7 +42,7 @@ def main():
     run = client.actor("rel8ble/alibaba-product-details-scraper").call(run_input=run_input)
 
     rows, seen = [], set()
-    for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+    for p in client.dataset(run.default_dataset_id).iterate_items():
         if p["productId"] in seen:
             continue
         seen.add(p["productId"])
